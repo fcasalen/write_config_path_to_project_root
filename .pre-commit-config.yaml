@@ -11,6 +11,15 @@ repos:
       - id: check-merge-conflict
       - id: debug-statements
 
+  - repo: local
+    hooks:
+      - id: fix-docstrings
+        name: Fix docstring line length
+        entry: python tools/fix_docstring_line_length.py
+        language: python
+        types: [python]
+        pass_filenames: true
+
   # 🔹 Ruff → very fast linter and formatter (replaces Black + flake8 + isort)
   - repo: https://github.com/astral-sh/ruff-pre-commit
     rev: v0.14.2

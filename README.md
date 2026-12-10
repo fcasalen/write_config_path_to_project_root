@@ -1,20 +1,68 @@
-# Python
+# write_config_path_to_project_root
+[![coverage](https://img.shields.io/badge/coverage-100%-green)](./coverage_state.json)
+![versions](https://img.shields.io/badge/python-3.11+-blue)
+[![license](https://img.shields.io/badge/license-MIT-green)](./LICENSE)
 
-Write configuration path to a project root so it can be used by the project.
-A txt file will be created in the project root with the path to the configuration file.
-Can create multiple txt files pointing to different configuration files.
-Just call the function get_config with the project root path and the configuration file name.
-If the file already exists and pinpoints to a existing configuration file, the data from the
+Save configuration path of a project so it can be used by the project easily.
+
+A txt file will be created in specific folder pointing to the configuration file.
+
+If the txt file already exists and pinpoints to an existing configuration file, the data from the
 configuration file will be returned.
-If the file pinpoints to a nont existing configuration file, the function will create a new
+
+If the txt file pinpoints to a non-existing configuration file, the function will create a new
 txt file and asks for the configuration file path.
-If the file does not exist, the function will create a new txt file and asks for the
+
+If the txt file does not exist, the function will create a new txt file and asks for the
 configuration file path.
 
-## Example of usage
+## Installation
+Clone the repository and install the package:
 
+```bash
+pip install .
+```
+
+## Usage Examples
 ```python
 from write_config_path_to_project_root import handler
 
-handler.get_config("path/to/project", "config_file.txt")
+handler.get_config("project1", "folder_path")
+
+# if there is a class for the config file, you can pass it as an argument to get_config function.
+# The function will return an instance of the class with the data from the config file. Otherwise, it will return a dictionary with the data from the config file.
+
+handler.get_config("project1", "folder_path", config_class=MyConfig)
+
+# you can use get_config without config_handler_folder argument, and the txt file will be saved in the user's home directory. The return will be the config data as a dictionary.
+handler.get_config("project1")
+
+# get the folder where the config txt files indicating the path to config files are saved
+handler.get_config_path_saver("project1", "folder_path")
+
+# get the path to the txt file where the configuration file path is saved
+handler.get_config_path("project1", "folder_path")
+
+# get the path to the config file indicated by the txt file
+handler.get_config_path("project1", "folder_path")
+```
+
+CLI usage:
+```bash
+get-configs --projects project1
+```
+
+## Notes
+- If no folder_path is provided, the txt file will be created in the user's home directory with the name of the configuration file and the project name.
+- Keep the folder_path argument consistent across different projects so you can easily manage the configuration files. For example, if you use "config" as the folder_path for one project, use the same folder_path for other projects as well. This way, you can easily find and manage all your configuration files in one place.
+- You can have more than one config file for a project. Just make sure to use different project names for each config file so they don't overwrite each other.
+
+## Development
+Feel free to contribute! Fork the repository, make your changes, and submit a pull request.
+
+Run the following commands to set up pre-commit hooks for code quality and security checks and to check for any secrets in the codebase before committing.
+
+```bash
+pre-commit install
+detect-secrets scan > .secrets.baseline
 ```

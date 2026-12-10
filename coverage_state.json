@@ -1,0 +1,509 @@
+{
+    "meta": {
+        "format": 3,
+        "version": "7.13.0",
+        "timestamp": "2026-12-10T13:47:55.030288",
+        "branch_coverage": false,
+        "show_contexts": false
+    },
+    "files": {
+        "src/write_config_path_to_project_root/__init__.py": {
+            "executed_lines": [
+                0
+            ],
+            "summary": {
+                "covered_lines": 0,
+                "num_statements": 0,
+                "percent_covered": 100.0,
+                "percent_covered_display": "100",
+                "missing_lines": 0,
+                "excluded_lines": 0,
+                "percent_statements_covered": 100.0,
+                "percent_statements_covered_display": "100"
+            },
+            "missing_lines": [],
+            "excluded_lines": [],
+            "functions": {
+                "": {
+                    "executed_lines": [],
+                    "summary": {
+                        "covered_lines": 0,
+                        "num_statements": 0,
+                        "percent_covered": 100.0,
+                        "percent_covered_display": "100",
+                        "missing_lines": 0,
+                        "excluded_lines": 0,
+                        "percent_statements_covered": 100.0,
+                        "percent_statements_covered_display": "100"
+                    },
+                    "missing_lines": [],
+                    "excluded_lines": []
+                }
+            },
+            "classes": {
+                "": {
+                    "executed_lines": [],
+                    "summary": {
+                        "covered_lines": 0,
+                        "num_statements": 0,
+                        "percent_covered": 100.0,
+                        "percent_covered_display": "100",
+                        "missing_lines": 0,
+                        "excluded_lines": 0,
+                        "percent_statements_covered": 100.0,
+                        "percent_statements_covered_display": "100"
+                    },
+                    "missing_lines": [],
+                    "excluded_lines": []
+                }
+            }
+        },
+        "src/write_config_path_to_project_root/cli.py": {
+            "executed_lines": [
+                1,
+                2,
+                3,
+                4,
+                6,
+                9,
+                14,
+                20,
+                27,
+                28,
+                29,
+                30,
+                31,
+                32,
+                34,
+                35,
+                38,
+                39,
+                40,
+                41,
+                42,
+                47,
+                48,
+                49,
+                50
+            ],
+            "summary": {
+                "covered_lines": 25,
+                "num_statements": 25,
+                "percent_covered": 100.0,
+                "percent_covered_display": "100",
+                "missing_lines": 0,
+                "excluded_lines": 0,
+                "percent_statements_covered": 100.0,
+                "percent_statements_covered_display": "100"
+            },
+            "missing_lines": [],
+            "excluded_lines": [],
+            "functions": {
+                "cli": {
+                    "executed_lines": [
+                        28,
+                        29,
+                        30,
+                        31,
+                        32,
+                        34,
+                        35,
+                        38,
+                        39,
+                        40,
+                        41,
+                        42,
+                        47,
+                        48,
+                        49,
+                        50
+                    ],
+                    "summary": {
+                        "covered_lines": 16,
+                        "num_statements": 16,
+                        "percent_covered": 100.0,
+                        "percent_covered_display": "100",
+                        "missing_lines": 0,
+                        "excluded_lines": 0,
+                        "percent_statements_covered": 100.0,
+                        "percent_statements_covered_display": "100"
+                    },
+                    "missing_lines": [],
+                    "excluded_lines": []
+                },
+                "": {
+                    "executed_lines": [
+                        1,
+                        2,
+                        3,
+                        4,
+                        6,
+                        9,
+                        14,
+                        20,
+                        27
+                    ],
+                    "summary": {
+                        "covered_lines": 9,
+                        "num_statements": 9,
+                        "percent_covered": 100.0,
+                        "percent_covered_display": "100",
+                        "missing_lines": 0,
+                        "excluded_lines": 0,
+                        "percent_statements_covered": 100.0,
+                        "percent_statements_covered_display": "100"
+                    },
+                    "missing_lines": [],
+                    "excluded_lines": []
+                }
+            },
+            "classes": {
+                "": {
+                    "executed_lines": [
+                        1,
+                        2,
+                        3,
+                        4,
+                        6,
+                        9,
+                        14,
+                        20,
+                        27,
+                        28,
+                        29,
+                        30,
+                        31,
+                        32,
+                        34,
+                        35,
+                        38,
+                        39,
+                        40,
+                        41,
+                        42,
+                        47,
+                        48,
+                        49,
+                        50
+                    ],
+                    "summary": {
+                        "covered_lines": 25,
+                        "num_statements": 25,
+                        "percent_covered": 100.0,
+                        "percent_covered_display": "100",
+                        "missing_lines": 0,
+                        "excluded_lines": 0,
+                        "percent_statements_covered": 100.0,
+                        "percent_statements_covered_display": "100"
+                    },
+                    "missing_lines": [],
+                    "excluded_lines": []
+                }
+            }
+        },
+        "src/write_config_path_to_project_root/handler.py": {
+            "executed_lines": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                8,
+                25,
+                28,
+                29,
+                30,
+                31,
+                32,
+                33,
+                36,
+                55,
+                56,
+                59,
+                60,
+                61,
+                62,
+                63,
+                64,
+                65,
+                66,
+                70,
+                74,
+                75,
+                76,
+                77,
+                78,
+                79,
+                80,
+                81,
+                82,
+                83,
+                84,
+                88,
+                92,
+                95,
+                107,
+                108,
+                113,
+                114,
+                115,
+                118,
+                133,
+                134,
+                137,
+                153,
+                156,
+                157,
+                158,
+                159,
+                160
+            ],
+            "summary": {
+                "covered_lines": 54,
+                "num_statements": 54,
+                "percent_covered": 100.0,
+                "percent_covered_display": "100",
+                "missing_lines": 0,
+                "excluded_lines": 0,
+                "percent_statements_covered": 100.0,
+                "percent_statements_covered_display": "100"
+            },
+            "missing_lines": [],
+            "excluded_lines": [],
+            "functions": {
+                "_set_new_config_path_saver_to_project_root": {
+                    "executed_lines": [
+                        25,
+                        28,
+                        29,
+                        30,
+                        31,
+                        32,
+                        33
+                    ],
+                    "summary": {
+                        "covered_lines": 7,
+                        "num_statements": 7,
+                        "percent_covered": 100.0,
+                        "percent_covered_display": "100",
+                        "missing_lines": 0,
+                        "excluded_lines": 0,
+                        "percent_statements_covered": 100.0,
+                        "percent_statements_covered_display": "100"
+                    },
+                    "missing_lines": [],
+                    "excluded_lines": []
+                },
+                "get_config": {
+                    "executed_lines": [
+                        55,
+                        56,
+                        59,
+                        60,
+                        61,
+                        62,
+                        63,
+                        64,
+                        65,
+                        66,
+                        70,
+                        74,
+                        75,
+                        76,
+                        77,
+                        78,
+                        79,
+                        80,
+                        81,
+                        82,
+                        83,
+                        84,
+                        88,
+                        92
+                    ],
+                    "summary": {
+                        "covered_lines": 24,
+                        "num_statements": 24,
+                        "percent_covered": 100.0,
+                        "percent_covered_display": "100",
+                        "missing_lines": 0,
+                        "excluded_lines": 0,
+                        "percent_statements_covered": 100.0,
+                        "percent_statements_covered_display": "100"
+                    },
+                    "missing_lines": [],
+                    "excluded_lines": []
+                },
+                "get_config_handler_folder": {
+                    "executed_lines": [
+                        107,
+                        108,
+                        113,
+                        114,
+                        115
+                    ],
+                    "summary": {
+                        "covered_lines": 5,
+                        "num_statements": 5,
+                        "percent_covered": 100.0,
+                        "percent_covered_display": "100",
+                        "missing_lines": 0,
+                        "excluded_lines": 0,
+                        "percent_statements_covered": 100.0,
+                        "percent_statements_covered_display": "100"
+                    },
+                    "missing_lines": [],
+                    "excluded_lines": []
+                },
+                "get_config_path_saver": {
+                    "executed_lines": [
+                        133,
+                        134
+                    ],
+                    "summary": {
+                        "covered_lines": 2,
+                        "num_statements": 2,
+                        "percent_covered": 100.0,
+                        "percent_covered_display": "100",
+                        "missing_lines": 0,
+                        "excluded_lines": 0,
+                        "percent_statements_covered": 100.0,
+                        "percent_statements_covered_display": "100"
+                    },
+                    "missing_lines": [],
+                    "excluded_lines": []
+                },
+                "get_config_path": {
+                    "executed_lines": [
+                        153,
+                        156,
+                        157,
+                        158,
+                        159,
+                        160
+                    ],
+                    "summary": {
+                        "covered_lines": 6,
+                        "num_statements": 6,
+                        "percent_covered": 100.0,
+                        "percent_covered_display": "100",
+                        "missing_lines": 0,
+                        "excluded_lines": 0,
+                        "percent_statements_covered": 100.0,
+                        "percent_statements_covered_display": "100"
+                    },
+                    "missing_lines": [],
+                    "excluded_lines": []
+                },
+                "": {
+                    "executed_lines": [
+                        1,
+                        2,
+                        3,
+                        4,
+                        5,
+                        8,
+                        36,
+                        95,
+                        118,
+                        137
+                    ],
+                    "summary": {
+                        "covered_lines": 10,
+                        "num_statements": 10,
+                        "percent_covered": 100.0,
+                        "percent_covered_display": "100",
+                        "missing_lines": 0,
+                        "excluded_lines": 0,
+                        "percent_statements_covered": 100.0,
+                        "percent_statements_covered_display": "100"
+                    },
+                    "missing_lines": [],
+                    "excluded_lines": []
+                }
+            },
+            "classes": {
+                "": {
+                    "executed_lines": [
+                        1,
+                        2,
+                        3,
+                        4,
+                        5,
+                        8,
+                        25,
+                        28,
+                        29,
+                        30,
+                        31,
+                        32,
+                        33,
+                        36,
+                        55,
+                        56,
+                        59,
+                        60,
+                        61,
+                        62,
+                        63,
+                        64,
+                        65,
+                        66,
+                        70,
+                        74,
+                        75,
+                        76,
+                        77,
+                        78,
+                        79,
+                        80,
+                        81,
+                        82,
+                        83,
+                        84,
+                        88,
+                        92,
+                        95,
+                        107,
+                        108,
+                        113,
+                        114,
+                        115,
+                        118,
+                        133,
+                        134,
+                        137,
+                        153,
+                        156,
+                        157,
+                        158,
+                        159,
+                        160
+                    ],
+                    "summary": {
+                        "covered_lines": 54,
+                        "num_statements": 54,
+                        "percent_covered": 100.0,
+                        "percent_covered_display": "100",
+                        "missing_lines": 0,
+                        "excluded_lines": 0,
+                        "percent_statements_covered": 100.0,
+                        "percent_statements_covered_display": "100"
+                    },
+                    "missing_lines": [],
+                    "excluded_lines": []
+                }
+            }
+        }
+    },
+    "totals": {
+        "covered_lines": 79,
+        "num_statements": 79,
+        "percent_covered": 100.0,
+        "percent_covered_display": "100",
+        "missing_lines": 0,
+        "excluded_lines": 0,
+        "percent_statements_covered": 100.0,
+        "percent_statements_covered_display": "100"
+    }
+}

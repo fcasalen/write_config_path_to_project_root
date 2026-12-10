@@ -1,122 +1,168 @@
+from dataclasses import dataclass
 from pathlib import Path
 from unittest.mock import patch
+from uuid import uuid4
 
 import pytest
 
 from src.write_config_path_to_project_root import handler
 
 
-class TestChecks:
-    def test_invalid_project_root(self):
-        with pytest.raises(
-            ValueError, match="project_root_path not found: invalid_project_root"
-        ):
-            handler.checks("invalid_project_root")
-
-    def test_invalid_project_config_path_locator(self, tmp_path: Path):
-        valid_project_root = tmp_path / "valid_project_root"
-        valid_project_root.mkdir()
-        with pytest.raises(
-            ValueError,
-            match="project_config_path_locator must be a .txt file. "
-            "Passed invalid_config_path.cfg",
-        ):
-            handler.checks(str(valid_project_root), "invalid_config_path.cfg")
-
-    def test_valid_inputs(self, tmp_path: Path):
-        valid_project_root = tmp_path / "valid_project"
-        valid_project_root.mkdir()
-        handler.checks(str(valid_project_root), "valid_config_path.txt")
+@dataclass
+class MockClass:
+    data: str
 
 
 class TestSetNewConfigPathToProjectRoot:
     def test_emtpy(self, tmp_path: Path):
-        valid_project_root = tmp_path / "valid_project"
-        valid_project_root.mkdir()
+        folder_path = tmp_path / "valid_project"
+        folder_path.mkdir()
         with patch("tkinter.filedialog.askopenfilename", return_value=""):
-            result = handler.set_new_config_path_to_project_root(
-                str(valid_project_root), "config_path.txt"
+            result = handler._set_new_config_path_saver_to_project_root(
+                "test_projet", folder_path / "config_path_saver.txt"
             )
         assert result == ""
 
     def test_invalid_path(self, tmp_path: Path):
-        valid_project_root = tmp_path / "valid_project"
-        valid_project_root.mkdir()
+        folder_path = tmp_path / "valid_project"
+        folder_path.mkdir()
         with (
             patch("tkinter.filedialog.askopenfilename", return_value="invalid_path"),
             pytest.raises(
                 ValueError, match="file_path selected doesn't exist: invalid_path"
             ),
         ):
-            handler.set_new_config_path_to_project_root(
-                str(valid_project_root), "config_path.txt"
+            handler._set_new_config_path_saver_to_project_root(
+                "test_projet", folder_path / "config_path_saver.txt"
             )
 
     def test_valid_path(self, tmp_path: Path):
-        valid_project_root = tmp_path / "valid_project"
-        valid_project_root.mkdir()
+        folder_path = tmp_path / "valid_project"
+        folder_path.mkdir()
         valid_file_path = tmp_path / "valid_file_path.json"
         valid_file_path.touch()
         with patch(
             "tkinter.filedialog.askopenfilename", return_value=str(valid_file_path)
         ):
-            result = handler.set_new_config_path_to_project_root(
-                str(valid_project_root), "config_path.txt"
+            result = handler._set_new_config_path_saver_to_project_root(
+                "test_projet", folder_path / "config_path_saver.txt"
             )
         assert result == str(valid_file_path)
 
 
-class TestLoadJsonConfig:
-    def test_valid_path(self, tmp_path: Path):
-        class ConfigMock:
-            def __init__(self, data):
-                self.data = data
-
-        valid_file_path = tmp_path / "valid_path.json"
-        valid_file_path.write_text('{"data": "data"}', encoding="utf-8")
-        result = handler.load_json_config(str(valid_file_path), ConfigMock)
-        assert result.__dict__ == ConfigMock("data").__dict__
-
-    def test_valid_path_no_config_class(self, tmp_path: Path):
-        valid_file_path = tmp_path / "valid_path.json"
-        valid_file_path.write_text('{"data": "data"}', encoding="utf-8")
-        result = handler.load_json_config(str(valid_file_path))
-        assert result == {"data": "data"}
-
-
 class TestGetConfig:
-    def test_path_not_exists(self, tmp_path: Path):
-        valid_project_root = tmp_path / "valid_project"
-        valid_project_root.mkdir()
+    def test_project_name_not_provided(self, tmp_path: Path):
+        with pytest.raises(AssertionError, match="config_name must be provided"):
+            handler.get_config("", tmp_path)
+
+    def test_ok(self, tmp_path: Path):
+        folder_path = tmp_path / "valid_project"
         valid_file_path = tmp_path / "valid_file_path.json"
         valid_file_path.write_text('{"data": "data"}', encoding="utf-8")
         with patch(
             "tkinter.filedialog.askopenfilename", return_value=str(valid_file_path)
         ):
-            result = handler.get_config(str(valid_project_root), "config_path.txt")
+            result = handler.get_config("teste", str(folder_path))
         assert result == {"data": "data"}
-
-    def test_path_not_existing_anymore(self, tmp_path: Path):
-        valid_project_root = tmp_path / "valid_project"
-        valid_project_root.mkdir()
-        config_path_locator = valid_project_root / "config_path.txt"
-        config_path_locator.write_text(
-            str(tmp_path / "non_existing_path.json"), encoding="utf-8"
+        assert (folder_path / "teste.txt").read_text(encoding="utf-8") == str(
+            valid_file_path
         )
-        valid_file_path = tmp_path / "valid_file_path.json"
-        valid_file_path.write_text('{"data": "data"}', encoding="utf-8")
-        with patch(
-            "tkinter.filedialog.askopenfilename", return_value=str(valid_file_path)
-        ):
-            result = handler.get_config(str(valid_project_root), "config_path.txt")
-        assert result == {"data": "data"}
 
-    def test_path_exists(self, tmp_path: Path):
-        valid_project_root = tmp_path / "valid_project"
-        valid_project_root.mkdir()
-        config_path_locator = valid_project_root / "config_path.txt"
-        valid_file_path = tmp_path / "valid_file_path.json"
+    def test_default_folder(self, tmp_path: Path):
+        config_name = str(uuid4())
+        valid_file_path = tmp_path / "config.json"
         valid_file_path.write_text('{"data": "data"}', encoding="utf-8")
-        config_path_locator.write_text(str(valid_file_path), encoding="utf-8")
-        result = handler.get_config(str(valid_project_root), "config_path.txt")
+        with (
+            patch(
+                "tkinter.filedialog.askopenfilename", return_value=str(valid_file_path)
+            ),
+            patch("os.environ.get", return_value=str(tmp_path)),
+            patch("pathlib.Path.home", return_value=tmp_path),
+        ):
+            result = handler.get_config(config_name)
         assert result == {"data": "data"}
+        default_file = (
+            tmp_path / "write_config_path_to_project_root" / f"{config_name}.txt"
+        )
+        assert default_file.read_text(encoding="utf-8") == str(valid_file_path)
+
+    def test_default_folder_with_class_ok(self, tmp_path: Path):
+        config_name = str(uuid4())
+        valid_file_path = tmp_path / "config.json"
+        valid_file_path.write_text('{"data": "data"}', encoding="utf-8")
+        with (
+            patch(
+                "tkinter.filedialog.askopenfilename", return_value=str(valid_file_path)
+            ),
+            patch("os.environ.get", return_value=str(tmp_path)),
+            patch("pathlib.Path.home", return_value=tmp_path),
+        ):
+            result = handler.get_config(config_name, config_class=MockClass)
+        assert result == MockClass(data="data")
+
+    def test_default_folder_with_class_not_ok(self, tmp_path: Path, capsys):
+        config_name = str(uuid4())
+        valid_file_path = tmp_path / "config.json"
+        valid_file_path.write_text('{"data": "data"}', encoding="utf-8")
+        invalid_file_path = tmp_path / "invalid_config.json"
+        invalid_file_path.write_text('{"invalid_data": "data"}', encoding="utf-8")
+        with (
+            patch(
+                "tkinter.filedialog.askopenfilename",
+                side_effect=[str(invalid_file_path), str(valid_file_path)],
+            ),
+            patch("os.environ.get", return_value=str(tmp_path)),
+            patch("pathlib.Path.home", return_value=tmp_path),
+        ):
+            result = handler.get_config(config_name, config_class=MockClass)
+        assert result == MockClass(data="data")
+        captured = capsys.readouterr()
+        assert (
+            f"Config file for {config_name} is not compatible with MockClass."
+            in captured.out
+        )
+
+
+class TestGetConfigPathSaver:
+    def test_default_folder(self, tmp_path: Path):
+        config_name = str(uuid4())
+        with (
+            patch("os.environ.get", return_value=str(tmp_path)),
+            patch("pathlib.Path.home", return_value=tmp_path),
+        ):
+            result = handler.get_config_path_saver(config_name)
+        expected_file = (
+            tmp_path / "write_config_path_to_project_root" / f"{config_name}.txt"
+        )
+        assert result == expected_file
+
+    def test_custom_folder(self, tmp_path: Path):
+        config_name = str(uuid4())
+        custom_folder = tmp_path / "custom_folder"
+        result = handler.get_config_path_saver(config_name, str(custom_folder))
+        expected_file = custom_folder / f"{config_name}.txt"
+        assert result == expected_file
+
+
+class TestGetConfigPath:
+    def test_basic(self, tmp_path: Path):
+        config_name = str(uuid4())
+        valid_file_path = tmp_path / "config.json"
+        valid_file_path.touch()
+        handler_folder = tmp_path / "write_config_path_to_project_root"
+        handler_folder.mkdir(parents=True, exist_ok=True)
+        config_saver_path = handler_folder / f"{config_name}.txt"
+        config_saver_path.write_text(str(valid_file_path), encoding="utf-8")
+        result = handler.get_config_path(
+            config_name, config_handler_folder=str(handler_folder)
+        )
+        assert result == str(valid_file_path)
+
+    def test_nonexistent_file(self, tmp_path: Path):
+        config_name = str(uuid4())
+        handler_folder = tmp_path / "write_config_path_to_project_root"
+        handler_folder.mkdir(parents=True, exist_ok=True)
+        result = handler.get_config_path(
+            config_name, config_handler_folder=str(handler_folder)
+        )
+        assert result is None
