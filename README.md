@@ -1,5 +1,6 @@
 # write_config_path_to_project_root
-[![coverage](https://img.shields.io/badge/coverage-100%-green)](./coverage_state.json)
+![coverage](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2Ffcasalen%2Fwrite_config_path_to_project_root%2Frefs%2Fheads%2Fmain%2Fcoverage_state.json&query=%24.totals.percent_covered_display&suffix=%25&label=coverage
+)
 ![versions](https://img.shields.io/badge/python-3.11+-blue)
 [![license](https://img.shields.io/badge/license-MIT-green)](./LICENSE)
 
